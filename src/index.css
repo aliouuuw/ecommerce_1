@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-background: #FAF8F4;
+  --color-foreground: #1A1714;
+  
+  --color-primary: #B8924A;
+  --color-primary-foreground: #FFFFFF;
+  
+  --color-secondary: #E8E2D9;
+  --color-secondary-foreground: #6B6560;
+  
+  --color-muted: #F4F0EA;
+  --color-muted-foreground: #6B6560;
+
+  --color-accent: #F4F0EA;
+  --color-accent-foreground: #1A1714;
+  
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #FFFFFF;
+  
+  --color-border: #E8E2D9;
+  --color-input: #E8E2D9;
+  --color-ring: #B8924A;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  
+  --radius-lg: 0.5rem;
+  --radius-md: calc(0.5rem - 2px);
+  --radius-sm: calc(0.5rem - 4px);
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-border, currentColor);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+  }
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
